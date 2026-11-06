@@ -63,7 +63,7 @@ jobs:
       - name: Build
         run: |
           hugo --cleanDestinationDir --gc --minify --environment production \
-            --printPathWarnings --panicOnWarning \
+            --printPathWarnings \
             --baseURL "${CF_SITE_URL}"
 
       - name: Deploy
