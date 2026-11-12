@@ -9,7 +9,7 @@ sidebar_root_link_self: true
 menus:
   main:
     identifier: nirodha
-    weight: 40
+    weight: 5
 cascade:
   footer_style: slim
 ---
