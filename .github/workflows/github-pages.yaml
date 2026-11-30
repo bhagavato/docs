@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: 0.168.0
+  HUGO_VERSION: 0.170.1
   GOWORK: off
   HUGO_MODULE_WORKSPACE: off
   HUGO_CACHEDIR: ${{ github.workspace }}/.hugo_cache
@@ -56,7 +56,7 @@ jobs:
       - name: Build
         run: |
           hugo --cleanDestinationDir --gc --minify --environment production \
-            --printPathWarnings \
+            --printPathWarnings --panicOnWarning \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - name: Upload Pages artifact

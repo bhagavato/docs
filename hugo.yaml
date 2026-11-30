@@ -61,6 +61,8 @@ params:
   footer_center_info: ''
   ui:
     dark_mode: true
+    # Appearance 菜单提供的风格（OINK ≥1.8）；站点默认仍是 paper，必须在列表里。
+    preset_menu: [paper, slate, github, ink, news, terminal]
     section_index: cards
     blog_index: cards
     sidebar_menu_foldable: true

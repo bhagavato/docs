@@ -10,11 +10,11 @@
 
 ## 构建
 
-CI 与本地必须用同一条命令。**不带 `--panicOnWarning`**：OINK v1.5.1 自带一条 libsass 弃用警告（`css.Sass`），会被它升级成失败；主题上游改用 dartsass 后可加回来。警告仍会打印，构建前要看一眼：
+CI 与本地必须用同一条命令。`--panicOnWarning` 把任何警告变成构建失败。（2026-11 曾因 OINK v1.5.1 的 libsass 弃用警告临时去掉；v1.6.0 起主题改为纯 CSS，已加回。）
 
 ```bash
 hugo --cleanDestinationDir --gc --minify --environment production \
-  --printPathWarnings
+  --printPathWarnings --panicOnWarning
 ```
 
 这个仓库**没有 `package.json`**——`npm test` 那套检查属于上游 `oink.pgsty.com`，
@@ -107,7 +107,7 @@ Cloudflare 项目名刻意不等于仓库名：`pages.dev` 子域全网唯一，
 ```bash
 git clone --no-hardlinks . /tmp/cibuild && cd /tmp/cibuild
 GOWORK=off HUGO_MODULE_WORKSPACE=off hugo --cleanDestinationDir --gc --minify \
-  -e production --printPathWarnings --baseURL https://docs.arahato.com/
+  -e production --printPathWarnings --panicOnWarning --baseURL https://docs.arahato.com/
 ```
 
 必须用 clone 而不是 `git archive`：`enableGitInfo: true` 需要 `.git` 才能取「最后

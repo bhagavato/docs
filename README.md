@@ -18,10 +18,10 @@ Before pushing, reproduce the CI build exactly:
 
 ```bash
 hugo --cleanDestinationDir --gc --minify --environment production \
-  --printPathWarnings
+  --printPathWarnings --panicOnWarning
 ```
 
-Warnings are printed but do not fail the build (`--panicOnWarning` is off while OINK v1.5.1 ships a libsass deprecation warning). CI runs the same command,
+`--panicOnWarning` turns any warning into a build failure. CI runs the same command,
 so a clean local run is the precondition for a deploy, not a formality.
 
 ## Deployment
